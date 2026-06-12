@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História em Cascata ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+</head>
+<body>
+
+    <!-- TELA DE ENTRADA - Clique em mim -->
+    <div class="entry-screen" id="entryScreen">
+        <div class="entry-content" onclick="startExperience()">
+            <div class="entry-heart">❤️</div>
+            <h2 class="entry-text">Clique em mim</h2>
+            <p class="entry-hint">Toque para começar nossa história 💕</p>
+        </div>
+        <div class="entry-particles" id="entryParticles"></div>
+    </div>
+
+    <!-- Canvas para Partículas -->
+    <canvas id="heartsCanvas"></canvas>
+
+    <!-- Barra de Progresso no Topo -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-text" id="progressText">0%</span>
+    </div>
+
+    <!-- Toggle Modo Noturno/Romântico -->
+    <button class="mode-toggle" id="modeToggle" onclick="toggleMode()">🌙</button>
+
+    <!-- Contador de Momentos -->
+    <div class="moments-counter" id="momentsCounter">
+        💕 <span id="momentsCount">0</span> momentos lindos
+    </div>
+
+    <!-- Player de Música Flutuante -->
+    <div class="music-player-fixed" id="musicPlayer">
+        <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">
+            🎵
+        </button>
+        <div class="music-info">
+            <span class="music-title">Nossa Música</span>
+            <audio id="loveSong" loop>
+                <source src="musica.mp3" type="audio/mpeg">
+            </audio>
+            <div class="music-controls">
+                <button onclick="togglePlay()" id="playBtn">▶</button>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5">
+            </div>
+            <!-- Visualizer -->
+            <div class="visualizer" id="visualizer">
+                <div class="bar" data-index="0"></div>
+                <div class="bar" data-index="1"></div>
+                <div class="bar" data-index="2"></div>
+                <div class="bar" data-index="3"></div>
+                <div class="bar" data-index="4"></div>
+                <div class="bar" data-index="5"></div>
+                <div class="bar" data-index="6"></div>
+                <div class="bar" data-index="7"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container Principal -->
+    <div class="cascade-container" id="mainContent">
+        <h1 class="cascade-title">Nossa História em Cascata ❤️</h1>
+        <p class="cascade-subtitle" id="typingText">Cada momento, uma lembrança... 💕</p>
+
+        <div class="cascade-wrapper" id="cascadeWrapper">
+            <!-- Cards gerados dinamicamente -->
+        </div>
+
+        <!-- Seção Surpresa -->
+        <div class="surprise-section" id="surpriseSection" style="display:none;">
+            <button class="surprise-btn" id="surpriseBtn" onclick="revealSurprise()">
+                🎁 Toque para revelar uma surpresa especial 🎁
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Surpresa -->
+    <div class="surprise-modal" id="surpriseModal">
+        <div class="surprise-modal-overlay" onclick="closeSurpriseModal()"></div>
+        <div class="surprise-modal-content">
+            <button class="surprise-modal-close" onclick="closeSurpriseModal()">&times;</button>
+            <h2>💖 Para você, meu amor 💖</h2>
+            <p>
+                Cada foto aqui representa um pedaço da nossa história. 
+                Cada sorriso, cada abraço, cada momento compartilhado...
+                <br><br>
+                Você é a pessoa mais incrível que já conheci, e eu agradeço todos os dias 
+                por ter você ao meu lado. Que nossa história continue crescendo, 
+                com mais fotos, mais memórias e mais amor.
+                <br><br>
+                <strong>Eu te amo hoje, amanhã e para sempre! 💕</strong>
+            </p>
+            <div class="confetti-container" id="confettiContainer"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
